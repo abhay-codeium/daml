@@ -18,6 +18,17 @@ load(
 )
 load("@os_info//:os_info.bzl", "is_linux")
 
+java_library(
+    name = "interpreter-java",
+    srcs = glob(["src/main/**/*.java"]),
+    deps = [
+        "//daml-lf/data",
+        "//daml-lf/language",
+        "//daml-lf/transaction",
+        "@maven//:org_scala_lang_scala_library",
+    ],
+)
+
 da_scala_library(
     name = "interpreter",
     srcs = glob(["src/main/**/*.scala"]),
@@ -36,6 +47,7 @@ da_scala_library(
         "//daml-script:__subpackages__",
     ],
     deps = [
+        ":interpreter-java",
         "//daml-lf/data",
         "//daml-lf/language",
         "//daml-lf/stable-packages",
